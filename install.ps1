@@ -13,12 +13,18 @@ $keymapTemplate  = Get-Content $keymapTemplatePath -Raw -Encoding UTF8
 $gamepadConfig = $gamepadTemplate.Replace('${repo_dir}', $repoDir)
 $keymapConfig  = $keymapTemplate.Replace('${repo_dir}', $repoDir)
 
-$gamepadPath = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\gamepadConfig\com.gryphline.exastris.gp.json"
-$keymapPath  = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\keymapConfig\com.gryphline.exastris.gp.json"
+$gamepadPathGlobal = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\gamepadConfig\com.gryphline.exastris.gp.json"
+$keymapPathGlobal  = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\keymapConfig\com.gryphline.exastris.gp.json"
+$gamepadPathChina = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\gamepadConfig\com.gryphline.exastris.json"
+$keymapPathChina  = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\keymapConfig\com.gryphline.exastris.json"
 
-New-Item -ItemType Directory -Force -Path (Split-Path $gamepadPath) | Out-Null
-New-Item -ItemType Directory -Force -Path (Split-Path $keymapPath) | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $gamepadPathGlobal) | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $keymapPathGlobal) | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $gamepadPathChina) | Out-Null
+New-Item -ItemType Directory -Force -Path (Split-Path $keymapPathChina) | Out-Null
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-[System.IO.File]::WriteAllText($gamepadPath, $gamepadConfig, $utf8NoBom)
-[System.IO.File]::WriteAllText($keymapPath, $keymapConfig, $utf8NoBom)
+[System.IO.File]::WriteAllText($gamepadPathGlobal, $gamepadConfig, $utf8NoBom)
+[System.IO.File]::WriteAllText($keymapPathGlobal, $keymapConfig, $utf8NoBom)
+[System.IO.File]::WriteAllText($gamepadPathChina, $gamepadConfig, $utf8NoBom)
+[System.IO.File]::WriteAllText($keymapPathChina, $keymapConfig, $utf8NoBom)

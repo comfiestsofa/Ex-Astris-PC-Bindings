@@ -13,7 +13,9 @@ keymapConfig=$(envsubst < "data/MuMuPlayer/keymapConfig.template.json")
 mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig"
 mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig"
 
-echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/com.gryphline.exastris.gp.json"
-echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/com.gryphline.exastris.gp.json"
+echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/com.gryphline.exastris.gp.json" # Global
+echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/com.gryphline.exastris.gp.json" # Global
+echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/com.gryphline.exastris.json" # China
+echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/com.gryphline.exastris.json" # China
 
 exit
