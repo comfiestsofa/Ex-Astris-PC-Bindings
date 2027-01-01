@@ -10,12 +10,13 @@ export repo_dir
 gamepadConfig=$(envsubst < "data/MuMuPlayer/gamepadConfig.template.json")
 keymapConfig=$(envsubst < "data/MuMuPlayer/keymapConfig.template.json")
 
-mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig"
-mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig"
+# com.gryphline.exastris.gp is Global, the other one is China
+for exaType in "com.gryphline.exastris.gp" "com.gryphline.exastris"; do
+	mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig"
+	mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig"
 
-echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/com.gryphline.exastris.gp.json" # Global
-echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/com.gryphline.exastris.gp.json" # Global
-echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/com.gryphline.exastris.json" # China
-echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/com.gryphline.exastris.json" # China
+	echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/$exaType.json"
+	echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/$exaType.json"
+done
 
 exit
