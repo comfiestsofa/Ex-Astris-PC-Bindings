@@ -59,8 +59,8 @@ foreach ($exaType in $exaTypes) {
 			$utf8NoBom
 		)
 
-		Write-Host "Removing unused profiles..."
-		Remove-Item -Path "$keymapDir/$exaType-*.json" -Force -Verbose -ErrorAction SilentlyContinue
+		# Write-Host "Removing unused profiles..."
+		# Remove-Item -Path "$keymapDir/$exaType-*.json" -Force -Verbose -ErrorAction SilentlyContinue
 	}
 }
 

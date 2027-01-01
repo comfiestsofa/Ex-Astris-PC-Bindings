@@ -22,8 +22,8 @@ for exaType in "com.gryphline.exastris.gp" "com.hypergryph.exastris"; do
 		echo "$gamepadConfig" > "$APPDATA/Netease/$mumuType/data/gamepadConfig/$exaType.json"
 		echo "$keymapConfig" > "$APPDATA/Netease/$mumuType/data/keymapConfig/$exaType.json"
 
-		echo "Removing unused profiles..."
-		rm -fv "$APPDATA/Netease/$mumuType/data/keymapConfig/$exaType-"*".json"
+		# echo "Removing unused profiles..."
+		# rm -fv "$APPDATA/Netease/$mumuType/data/keymapConfig/$exaType-"*".json"
 	done
 done
 
