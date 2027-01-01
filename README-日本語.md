@@ -13,6 +13,7 @@ Hypergryph・Gryphlineが公式に公開した簡体字中国語のMuMuPlayerキ
 [スクリーンショットはこちらから閲覧できます。](https://drive.google.com/drive/folders/1k7yrsdX55T33MfIIMfmdA6cJZatq4f_s)
 
 # インストール方法
+* ゲームを少なくとも一度起動してください。
 * 「Code」 -> 「Download ZIP」からこのリポジトリをダウンロードするか、Gitリポジトリをcloneしてください。
 * `install.bat`または`install.sh`を実行します。（⚠ 注意：既存のカスタムキー設定は上書きされます）
 * もしくは、各キー設定のJSONファイルをMuMuPlayerに手動でインポートすることも可能です。

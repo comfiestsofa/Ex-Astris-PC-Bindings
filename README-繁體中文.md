@@ -13,6 +13,7 @@ Hypergryph·Gryphline的3D RPG遊戲[《來自星塵》](https://exa.gryphline.c
 [螢幕截圖可於此查看。](https://drive.google.com/drive/folders/1k7yrsdX55T33MfIIMfmdA6cJZatq4f_s)
 
 # 安裝方式
+* 請至少啟動遊戲一次。
 * 點擊「Code」 -> 「Download ZIP」下載此儲存庫，或是直接clone Git儲存庫。
 * 執行`install.bat`或`install.sh`。（⚠ 注意：現有的自訂鍵位設定將會被覆蓋）
 * 或者，也可以將各個鍵位設定的JSON檔案手動匯入MuMuPlayer。

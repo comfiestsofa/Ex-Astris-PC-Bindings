@@ -11,6 +11,7 @@ Based off of Hypergryph/Gryphline's official MuMuPlayer bindings published only 
 [Screenshots can be viewed here.](https://drive.google.com/drive/folders/1k7yrsdX55T33MfIIMfmdA6cJZatq4f_s)
 
 # Installation
+* Launch the game at least once to let MuMuPlayer download the default bindings.
 * Download this repo by clicking on "Code" -> "Download ZIP", or by cloning the Git repo.
 * Open `install.bat` or `install.sh`. (⚠ Warning: This will overwrite any custom bindings you may have!)
 * Alternatively, you can manually import each binding JSON file into MuMuPlayer.
