@@ -10,8 +10,8 @@ export repo_dir
 gamepadConfig=$(envsubst < "data/MuMuPlayer/gamepadConfig.template.json")
 keymapConfig=$(envsubst < "data/MuMuPlayer/keymapConfig.template.json")
 
-# com.gryphline.exastris.gp is Global, the other one is China
-for exaType in "com.gryphline.exastris.gp" "com.gryphline.exastris"; do
+# com.gryphline.exastris.gp is Global, com.hypergryph.exastris is China
+for exaType in "com.gryphline.exastris.gp" "com.hypergryph.exastris"; do
 	# "YXEXA-12.0" is the enhanced Ex Astris MuMuPlayer (EXA-MuMuPlayer)
 	for mumuType in "YXEXA-12.0" "MuMuPlayerGlobal" "MuMuPlayerGlobal-12.0" "MuMuPlayer" "MuMuPlayer-12.0"; do
 		mkdir -p "$APPDATA/Netease/$mumuType/data/gamepadConfig"

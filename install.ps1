@@ -17,10 +17,10 @@ $keymapConfig = $keymapTemplate.Replace('${repo_dir}', $repoDir)
 # Convert slashes
 $appData = $env:APPDATA -replace '\\', '/'
 
-# com.gryphline.exastris.gp is Global, the other one is China
+# com.gryphline.exastris.gp is Global, com.hypergryph.exastris is China
 $exaTypes = @(
 	"com.gryphline.exastris.gp"
-	"com.gryphline.exastris"
+	"com.hypergryph.exastris"
 )
 
 # "YXEXA-12.0" is the enhanced Ex Astris MuMuPlayer (EXA-MuMuPlayer)
