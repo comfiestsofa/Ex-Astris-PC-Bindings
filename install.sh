@@ -12,11 +12,14 @@ keymapConfig=$(envsubst < "data/MuMuPlayer/keymapConfig.template.json")
 
 # com.gryphline.exastris.gp is Global, the other one is China
 for exaType in "com.gryphline.exastris.gp" "com.gryphline.exastris"; do
-	mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig"
-	mkdir -p "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig"
+	# "YXEXA-12.0" is the enhanced Ex Astris MuMuPlayer (EXA-MuMuPlayer)
+	for mumuType in "YXEXA-12.0" "MuMuPlayerGlobal" "MuMuPlayerGlobal-12.0" "MuMuPlayer" "MuMuPlayer-12.0"; do
+		mkdir -p "$APPDATA/Netease/$mumuType/data/gamepadConfig"
+		mkdir -p "$APPDATA/Netease/$mumuType/data/keymapConfig"
 
-	echo "$gamepadConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/gamepadConfig/$exaType.json"
-	echo "$keymapConfig" > "$APPDATA/Netease/MuMuPlayerGlobal/data/keymapConfig/$exaType.json"
+		echo "$gamepadConfig" > "$APPDATA/Netease/$mumuType/data/gamepadConfig/$exaType.json"
+		echo "$keymapConfig" > "$APPDATA/Netease/$mumuType/data/keymapConfig/$exaType.json"
+	done
 done
 
 exit
