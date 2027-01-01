@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Convert current directory to Windows path
+# Convert script directory to Windows forward slash path
 repo_dir="$(cygpath -m "$PWD")"
 
 # Export for envsubst

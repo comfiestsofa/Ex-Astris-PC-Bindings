@@ -1,30 +1,62 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-# Convert current directory to Windows forward slash path
+# Convert script directory to Windows forward slash path
 $repoDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$repoDir = $repoDir -replace '\\','/'
+$repoDir = $repoDir -replace '\\', '/'
 
-$gamepadTemplatePath = Join-Path $repoDir "data/MuMuPlayer/gamepadConfig.template.json"
-$keymapTemplatePath  = Join-Path $repoDir "data/MuMuPlayer/keymapConfig.template.json"
+$gamepadTemplatePath = "$repoDir/data/MuMuPlayer/gamepadConfig.template.json"
+$keymapTemplatePath = "$repoDir/data/MuMuPlayer/keymapConfig.template.json"
 
 $gamepadTemplate = Get-Content $gamepadTemplatePath -Raw -Encoding UTF8
-$keymapTemplate  = Get-Content $keymapTemplatePath -Raw -Encoding UTF8
+$keymapTemplate = Get-Content $keymapTemplatePath -Raw -Encoding UTF8
 
+# Load templates and expand variables
 $gamepadConfig = $gamepadTemplate.Replace('${repo_dir}', $repoDir)
-$keymapConfig  = $keymapTemplate.Replace('${repo_dir}', $repoDir)
+$keymapConfig = $keymapTemplate.Replace('${repo_dir}', $repoDir)
 
-$gamepadPathGlobal = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\gamepadConfig\com.gryphline.exastris.gp.json"
-$keymapPathGlobal  = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\keymapConfig\com.gryphline.exastris.gp.json"
-$gamepadPathChina = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\gamepadConfig\com.gryphline.exastris.json"
-$keymapPathChina  = Join-Path $env:APPDATA "Netease\MuMuPlayerGlobal\data\keymapConfig\com.gryphline.exastris.json"
+# Convert slashes
+$appData = $env:APPDATA -replace '\\', '/'
 
-New-Item -ItemType Directory -Force -Path (Split-Path $gamepadPathGlobal) | Out-Null
-New-Item -ItemType Directory -Force -Path (Split-Path $keymapPathGlobal) | Out-Null
-New-Item -ItemType Directory -Force -Path (Split-Path $gamepadPathChina) | Out-Null
-New-Item -ItemType Directory -Force -Path (Split-Path $keymapPathChina) | Out-Null
+# com.gryphline.exastris.gp is Global, the other one is China
+$exaTypes = @(
+	"com.gryphline.exastris.gp"
+	"com.gryphline.exastris"
+)
+
+# "YXEXA-12.0" is the enhanced Ex Astris MuMuPlayer (EXA-MuMuPlayer)
+$mumuTypes = @(
+	"YXEXA-12.0"
+	"MuMuPlayerGlobal"
+	"MuMuPlayerGlobal-12.0"
+	"MuMuPlayer"
+	"MuMuPlayer-12.0"
+)
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-[System.IO.File]::WriteAllText($gamepadPathGlobal, $gamepadConfig, $utf8NoBom)
-[System.IO.File]::WriteAllText($keymapPathGlobal, $keymapConfig, $utf8NoBom)
-[System.IO.File]::WriteAllText($gamepadPathChina, $gamepadConfig, $utf8NoBom)
-[System.IO.File]::WriteAllText($keymapPathChina, $keymapConfig, $utf8NoBom)
+
+foreach ($mumuType in $mumuTypes) {
+	$gamepadDir = "$appData/Netease/$mumuType/data/gamepadConfig"
+	$keymapDir = "$appData/Netease/$mumuType/data/keymapConfig"
+
+	New-Item -ItemType Directory -Force -Path $gamepadDir | Out-Null
+	New-Item -ItemType Directory -Force -Path $keymapDir | Out-Null
+
+	foreach ($exaType in $exaTypes) {
+		$gamepadPath = "$gamepadDir/$exaType.json"
+		$keymapPath = "$keymapDir/$exaType.json"
+
+		[System.IO.File]::WriteAllText(
+			$gamepadPath,
+			$gamepadConfig,
+			$utf8NoBom
+		)
+
+		[System.IO.File]::WriteAllText(
+			$keymapPath,
+			$keymapConfig,
+			$utf8NoBom
+		)
+	}
+}
+
+exit 0
