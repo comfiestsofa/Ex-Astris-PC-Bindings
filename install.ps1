@@ -34,14 +34,16 @@ $mumuTypes = @(
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-foreach ($mumuType in $mumuTypes) {
-	$gamepadDir = "$appData/Netease/$mumuType/data/gamepadConfig"
-	$keymapDir = "$appData/Netease/$mumuType/data/keymapConfig"
+foreach ($exaType in $exaTypes) {
+	foreach ($mumuType in $mumuTypes) {
+		Write-Host "Writing configuration for $exaType to MuMuPlayer: $mumuType"
 
-	New-Item -ItemType Directory -Force -Path $gamepadDir | Out-Null
-	New-Item -ItemType Directory -Force -Path $keymapDir | Out-Null
+		$gamepadDir = "$appData/Netease/$mumuType/data/gamepadConfig"
+		$keymapDir = "$appData/Netease/$mumuType/data/keymapConfig"
 
-	foreach ($exaType in $exaTypes) {
+		New-Item -ItemType Directory -Force -Path $gamepadDir | Out-Null
+		New-Item -ItemType Directory -Force -Path $keymapDir | Out-Null
+
 		$gamepadPath = "$gamepadDir/$exaType.json"
 		$keymapPath = "$keymapDir/$exaType.json"
 
@@ -56,7 +58,11 @@ foreach ($mumuType in $mumuTypes) {
 			$keymapConfig,
 			$utf8NoBom
 		)
+
+		Write-Host "Removing unused profiles..."
+		Remove-Item -Path "$keymapDir/$exaType-*.json" -Force -Verbose -ErrorAction SilentlyContinue
 	}
 }
 
+pause
 exit 0
